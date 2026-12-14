@@ -1,78 +1,82 @@
-\# Modern YouTube Downloader (GUI)
+# YouTube Downloader
 
+Aplikasi desktop Python untuk mengunduh video YouTube atau audio MP3. Aplikasi
+memantau clipboard saat terbuka: salin URL YouTube, lalu aplikasi otomatis
+memeriksa video dan menampilkan judul serta pilihan format.
 
+## Fitur
 
-Aplikasi desktop sederhana berbasis Python untuk mengunduh video atau audio (MP3) dari YouTube dengan antarmuka modern menggunakan `CustomTkinter` dan `yt-dlp`.
+- Download video dalam pilihan resolusi atau audio MP3.
+- Progress download diperbarui secara real-time.
+- URL YouTube otomatis terdeteksi dari clipboard.
 
+## Menjalankan dari clone GitHub (Windows PowerShell)
 
+### 1. Pasang prasyarat
 
-\## ✨ Fitur
+Jika belum terpasang, install Git dan Python 3.14 melalui `winget`:
 
-\- \*\*Download Video \& Audio:\*\* Pilihan resolusi MP4 atau konversi otomatis ke MP3.
+```powershell
+winget install --id Git.Git -e
+winget install --id Python.Python.3.14 -e
+```
 
-\- \*\*Progress Bar:\*\* Indikator persentase unduhan secara real-time.
+Setelah instalasi, buka PowerShell baru. Clone repository dan masuk ke foldernya:
 
-\- \*\*Fix Audio:\*\* Memastikan hasil download MP4 memiliki suara (fix Opus codec).
+```powershell
+git clone https://github.com/rikiar3/youtube-downloader-python.git
+cd youtube-downloader-python
+```
 
+### 2. Install library Python
 
+```powershell
+py -m pip install --upgrade pip
+py -m pip install yt-dlp customtkinter
+```
 
-\## 🛠️ Langkah Penggunaan \& Build ke .exe
+### 3. Download FFmpeg
 
+FFmpeg diperlukan untuk menggabungkan audio/video dan mengonversi audio ke MP3.
+Perintah berikut mengunduh FFmpeg Essentials dan menyalin executable yang
+dibutuhkan ke folder aplikasi:
 
+```powershell
+$zip = "$env:TEMP\ffmpeg-essentials.zip"
+$dir = "$env:TEMP\ffmpeg-essentials"
+Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $zip
+Expand-Archive -Path $zip -DestinationPath $dir -Force
+$build = Get-ChildItem -Path $dir -Directory | Select-Object -First 1
+Copy-Item "$($build.FullName)\bin\ffmpeg.exe" .\ffmpeg.exe
+Copy-Item "$($build.FullName)\bin\ffprobe.exe" .\ffprobe.exe
+.\ffmpeg.exe -version
+```
 
-Ikuti langkah berikut untuk menjalankan atau membungkus aplikasi ini:
+Unduhan arsip FFmpeg berukuran sekitar 100 MB. Perintah terakhir akan
+menampilkan versi jika FFmpeg berhasil disiapkan.
 
+### 4. Jalankan aplikasi
 
+```powershell
+py app.py
+```
 
-\### 1. Persiapan Environment
+Biarkan aplikasi terbuka, lalu salin URL video YouTube. URL akan otomatis
+dimasukkan dan diperiksa. Setelah judul dan pilihan format muncul, pilih format
+dan klik **Download**. Salin URL video lain untuk mengulang.
 
-Pastikan Anda sudah menginstal Python, lalu jalankan perintah berikut di terminal untuk menginstal library yang dibutuhkan:
+## Build menjadi `.exe` (opsional)
 
-```bash
+Install PyInstaller:
 
-pip install yt-dlp customtkinter pyinstaller
+```powershell
+py -m pip install pyinstaller
+```
 
+Build aplikasi beserta FFmpeg:
 
+```powershell
+py -m PyInstaller --noconsole --onefile --add-binary "ffmpeg.exe;." --add-binary "ffprobe.exe;." app.py
+```
 
-
-
-Persiapan FFmpeg
-
-Aplikasi ini membutuhkan FFmpeg agar bisa menggabungkan video/audio dan konversi ke MP3:
-
-
-
-Download FFmpeg (essentials) dari gyan.dev.
-
-
-
-Ekstrak dan ambil file ffmpeg.exe dari dalam folder bin.
-
-
-
-Letakkan ffmpeg.exe di folder yang sama dengan file youtube\_downloader.py.
-
-
-
-3\. Cara Menjalankan (Development)
-
-Untuk mencoba aplikasi langsung dari source code:
-
-
-
-Bash
-
-python youtube\_downloader.py
-
-4\. Cara Membuat File .exe (Build)
-
-Jika ingin membungkusnya menjadi satu file aplikasi yang bisa dijalankan di laptop lain:
-
-
-
-Bash
-
-pyinstaller --noconsole --onefile --add-binary "ffmpeg.exe;." youtube\_downloader.py
-
-Hasil .exe akan muncul di dalam folder dist/.
-
+File hasil build akan berada di folder `dist/`.

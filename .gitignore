@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+/build/
+/dist/
+/*.spec
+
+# Local FFmpeg binaries
+/ffmpeg.exe
+/ffprobe.exe
+
+# Downloaded media and temporary download files
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.mkv
+*.opus
+*.wav
+*.part
+*.ytdl
+
+# Local editor and operating-system files
+.vscode/settings.json
+.DS_Store
+Thumbs.db
